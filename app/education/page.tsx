@@ -30,7 +30,7 @@ export default function EducationPage() {
                   />
                 </div>
                 <h2>{item.school}</h2>
-                <a className={styles.website} href={item.website} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${item.school} website`}><ArrowUpRight size={17} /></a>
+                <a className={`${styles.website} portfolio-action`} href={item.website} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${item.school} website`}><ArrowUpRight size={17} /></a>
               </header>
               <div className={styles.meta}><p>{item.location}</p><p>{item.period}</p></div>
               <div className={styles.details}>

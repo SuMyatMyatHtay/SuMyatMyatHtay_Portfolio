@@ -155,17 +155,6 @@ export const experiences = [
     location: "Singapore",
     bullets: ["Support the Data Management course as a teaching assistant."],
   },
-  {
-    group: "Campus roles",
-    period: "University",
-    organisation: "Singapore Management University",
-    role: "Student Assistant",
-    location: "Singapore",
-    bullets: [
-      "Supported course and programme operations, logistics, administrative workflows and event delivery.",
-      "Balanced part-time responsibilities alongside academic and competition commitments.",
-    ],
-  },
 ];
 
 export type PortfolioProject = {

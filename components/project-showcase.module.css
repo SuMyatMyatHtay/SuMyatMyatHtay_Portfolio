@@ -4,7 +4,7 @@
 .pageHeading h1 { margin-top: 12px; font-family: var(--font-display), sans-serif; font-size: var(--portfolio-page-title); line-height: 1.15; font-weight: 500; letter-spacing: -.025em; }
 .pageHeading h1 > span { color: var(--accent); }
 .githubProfile { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 11px; font-weight: 600; }
-.feature { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr); gap: 44px; align-items: center; }
+.feature { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); gap: 34px; align-items: start; }
 .projectInfo { min-width: 0; padding-bottom: 20px; scroll-margin-top: 110px; }
 .featureLabel { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .statusDot { width: 6px; height: 6px; border-radius: 50%; background: #72b69d; }
@@ -35,7 +35,7 @@
 .credential button { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); background: transparent; cursor: pointer; }
 .copyStatus { position: absolute; left: 16px; bottom: -18px; color: var(--muted); font-size: 10px; }
 
-.previewArea { min-width: 0; align-self: center; }
+.previewArea { min-width: 0; }
 .computer { position: relative; width: 100%; }
 .monitor { border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .browserBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 29px; padding-inline: 10px; background: #efedf0; color: #716b77; }
@@ -55,7 +55,7 @@
 .previewCaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 21px; font-size: 10px; color: var(--muted); }
 
 .showcase a:focus-visible, .showcase button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-@media (max-width: 1000px) { .feature { gap: 26px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }   }
+@media (max-width: 1000px) { .feature { gap: 26px; } }
 @media (max-width: 760px) { .showcase { padding-top: 40px; } .pageHeading { gap: 15px; align-items: flex-start; margin-bottom: 32px; } .pageHeading h1 { max-width: 310px; } .githubProfile { padding: 10px; font-size: 0; gap: 4px; } .feature { grid-template-columns: 1fr; gap: 28px; } .projectInfo { padding-bottom: 0; } .summary { max-width: 580px; } .demoAccount { max-width: 420px; }  .previewCaption { font-size: 10px; line-height: 1.6; } }
 @media (max-width: 420px) { .monitor { border-width: 5px; border-radius: 12px; } .browserBar { height: 25px; } .address { font-size: 7px; } .stand { height: 25px; width: 65px; } .foot { width: 140px; height: 6px; }  }
 

@@ -25,7 +25,7 @@ export default function HackathonGrid({ items }: { items: typeof hackathons }) {
                 <p className={styles.awardPlacement}>{item.result}</p>
                 <h3>{item.event}</h3>
                 <p className={styles.awardDescription}>{item.description}</p>
-                <a href={item.href} className={styles.hackathonLink}>
+                <a href={item.href} className={`${styles.hackathonLink} portfolio-action`}>
                   {item.project} <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </div>

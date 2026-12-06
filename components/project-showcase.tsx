@@ -33,7 +33,7 @@ export default function ProjectShowcase({ project }: { project: PortfolioProject
     <section className={`section-frame ${styles.showcase}`} aria-label="Project showcase">
       <header className={styles.pageHeading}>
         <h1>Projects</h1>
-        <a className={`${styles.githubProfile} portfolio-social-button`} href="https://github.com/SuMyatMyatHtay" target="_blank" rel="noopener noreferrer" aria-label="My GitHub profile"><Github size={17} /> My GitHub <ArrowUpRight size={15} /></a>
+        <a className={`${styles.githubProfile} portfolio-action`} href="https://github.com/SuMyatMyatHtay" target="_blank" rel="noopener noreferrer" aria-label="My GitHub profile"><Github size={17} /> My GitHub <ArrowUpRight size={15} /></a>
       </header>
       <div className={styles.feature}>
         <div className={styles.projectInfo} id={project.liveUrl ? project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") : undefined}>
@@ -44,8 +44,8 @@ export default function ProjectShowcase({ project }: { project: PortfolioProject
           {project.award && <p className={styles.award}><Trophy size={14} />{project.award}</p>}
           <div className={styles.tags}>{project.stack.map((tech) => <span key={tech}>{tech}</span>)}</div>
           <div className={styles.links}>
-            {project.liveUrl && <a className={styles.primaryLink} href={project.liveUrl} target="_blank" rel="noopener noreferrer">Try the live app <ArrowUpRight size={16} /></a>}
-            {project.githubUrl && <a className={styles.sourceLink} href={project.githubUrl} target="_blank" rel="noopener noreferrer"><Github size={16} /> View code <ArrowUpRight size={14} /></a>}
+            {project.liveUrl && <a className={`${styles.primaryLink} portfolio-action`} href={project.liveUrl} target="_blank" rel="noopener noreferrer">Try the live app <ArrowUpRight size={16} /></a>}
+            {project.githubUrl && <a className={`${styles.sourceLink} portfolio-action`} href={project.githubUrl} target="_blank" rel="noopener noreferrer"><Github size={16} /> View code <ArrowUpRight size={14} /></a>}
           </div>
           {project.demoAccount ? (
             <div className={styles.demoAccount}>
@@ -62,7 +62,7 @@ export default function ProjectShowcase({ project }: { project: PortfolioProject
               <div className={styles.browserBar}>
                 <div className={styles.windowDots} aria-hidden="true"><i /><i /><i /></div>
                 <span className={styles.address}><Globe size={10} />{project.liveUrl ? new URL(project.liveUrl).hostname : project.title}</span>
-                {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} at full size`}><Maximize2 size={13} /></a> : <Github size={13} aria-hidden="true" />}
+                {project.liveUrl ? <a className="portfolio-action" href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} at full size`}><Maximize2 size={13} /></a> : <Github size={13} aria-hidden="true" />}
               </div>
               <div className={styles.screen} ref={screen}>
                 {project.liveUrl ? <iframe key={project.liveUrl} src={project.liveUrl} title={`${project.title} interactive live preview`} className={styles.livePreview} style={{ transform: `scale(${screenWidth / 1280})`, visibility: screenWidth ? "visible" : "hidden" }} sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerPolicy="strict-origin-when-cross-origin" /> : null}

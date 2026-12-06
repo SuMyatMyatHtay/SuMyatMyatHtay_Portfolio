@@ -31,9 +31,15 @@
 .portfolio-button, .portfolio-contact-link, .portfolio-icon-link, .portfolio-link { display: inline-flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 650; }
 .portfolio-button { padding: 12px 15px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface-2); }
 .portfolio-icon-link { color: var(--muted); }
+.site-shell { --button-hover-brightness: 1.13; }
+:root[data-theme="light"] .site-shell { --button-hover-brightness: .92; }
+@media (hover: hover) {
+  .site-shell :where(button:enabled, .portfolio-button, .portfolio-contact-link, .portfolio-icon-link, .portfolio-link, .portfolio-resume-link, .project-link, .portfolio-action):hover { filter: brightness(var(--button-hover-brightness)); }
+  .site-shell summary:hover { color: var(--accent); cursor: pointer; }
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .portfolio-icon-link, .portfolio-social-button { transition: transform .16s ease; }
-  .portfolio-icon-link:hover, .portfolio-social-button:hover { transform: scale(1.08); }
+  .site-shell :where(button:enabled:not(.asset-category), .portfolio-button, .portfolio-contact-link, .portfolio-icon-link, .portfolio-link, .portfolio-resume-link, .project-link, .portfolio-action) { transition: scale .16s ease, filter .16s ease, border-color .16s ease; }
+  .site-shell :where(button:enabled:not(.asset-category), .portfolio-button, .portfolio-contact-link, .portfolio-icon-link, .portfolio-link, .portfolio-resume-link, .project-link, .portfolio-action):hover { scale: 1.05; }
 }
 .portfolio-intro-actions a:hover, .portfolio-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .portfolio-portrait { margin: 0; padding: 8px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
@@ -79,19 +85,51 @@
 .site-shell .page-lede { margin-top: 12px; }
 .site-shell .experience-intro .page-title { font-size: var(--portfolio-page-title); line-height: 1.15; letter-spacing: -.02em; }
 .site-shell .experience-group .section-heading h2 { font-size: var(--portfolio-section-title); }
-.site-shell .experience-card { grid-template-columns: minmax(0, 1fr); padding-block: 18px; }
-.site-shell .experience-main h3 { font-family: var(--font-body), sans-serif; font-size: var(--portfolio-card-title); font-weight: 600; line-height: 1.4; }
-.site-shell .experience-main h4 { color: var(--text); font-size: .875rem; }
-.site-shell .experience-topline { font-size: .75rem; }
-.site-shell .experience-card li { font-size: .9375rem; }
-.site-shell .experience-card li::before { content: "•"; }
-.site-shell .experience-group .experience-list { padding-bottom: 40px; }
+.experience-group { margin-bottom: 22px; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb, var(--bg), var(--accent) 2%); }
+.experience-group:last-child { margin-bottom: 44px; }
+.experience-group .section-heading { margin-bottom: 16px; }
+.experience-overview { margin-bottom: 38px; padding: clamp(16px, 2.5vw, 26px); border: 1px solid var(--line-strong); border-radius: 16px; background: color-mix(in srgb, var(--surface-solid, var(--bg-soft)), var(--accent) 9%); }
+.experience-overview h2 { margin-bottom: 15px; font-size: var(--portfolio-section-title); font-weight: 500; }
+.experience-milestones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.experience-milestone { position: relative; min-width: 0; padding: 20px 10px 0 0; }
+.experience-milestone::before { content: ""; position: absolute; top: 4px; inset-inline-start: 0; width: 9px; height: 9px; border: 1px solid var(--accent); border-radius: 50%; background: var(--bg); }
+.experience-milestone:last-child::before { background: var(--accent); }
+.experience-milestone:not(:last-child)::after { content: ""; position: absolute; top: 8px; inset-inline: 9px 0; border-top: 1px solid var(--line-strong); }
+.experience-milestone:last-child::after { content: ""; position: absolute; top: 8px; inset-inline: 9px 0; height: 1px; background: linear-gradient(to right, var(--line-strong), transparent); }
+.experience-milestone a { display: grid; justify-items: start; align-content: start; gap: 6px; height: 100%; padding: 6px 7px; margin-inline-start: -7px; border-radius: 8px; }
+.experience-milestone a:hover { background: var(--chip); }
+.experience-milestone-date, .experience-milestone-org { color: var(--muted); font-size: .78rem; line-height: 1.4; }
+.experience-milestone-date { font-weight: 650; }
+.experience-milestone-icon { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 9px; background: var(--chip); color: var(--accent); }
+.experience-milestone-role { font-weight: 600; font-size: .9rem; line-height: 1.35; }
+.experience-milestone-role svg { display: inline; vertical-align: middle; color: var(--accent); }
+.experience-organisation { padding-block: 18px; border-top: 1px solid var(--line); }
+.experience-organisation:last-child { padding-bottom: 0; }
+.experience-organisation h3 { margin-bottom: 8px; font-family: var(--font-body), sans-serif; font-size: .875rem; font-weight: 600; }
+.experience-role { position: relative; max-width: 830px; scroll-margin-top: 114px; }
+.experience-role h4 { font-family: var(--font-body), sans-serif; font-size: var(--portfolio-card-title); font-weight: 600; line-height: 1.4; }
+.experience-role-meta { margin-top: 3px; color: var(--muted); font-size: .75rem; }
+.experience-role-bullets { margin-top: 8px; padding-inline-start: 17px; list-style: disc; color: var(--muted); font-size: .9375rem; line-height: 1.65; }
+.experience-role-bullets li + li { margin-top: 5px; }
+.experience-roles-connected .experience-role { padding-inline-start: 20px; }
+.experience-roles-connected .experience-role::before { content: ""; position: absolute; inset-inline-start: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.experience-roles-connected .experience-role:not(:last-child) { padding-bottom: 18px; }
+.experience-roles-connected .experience-role:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 3.5px; top: 17px; bottom: -9px; width: 1px; background: var(--line-strong); }
+.site-shell .experience-group .experience-list { padding-bottom: 0; }
 .portfolio-stories .story-book-copy h3 { font-size: clamp(1.6rem, 3.3vw, 2.35rem); line-height: 1.1; }
 .portfolio-stories .story-slide-title { font-size: var(--portfolio-card-title); }
 .portfolio-stories .story-book-description { font-size: .9375rem; }
 
 @media (max-width: 760px) {
   .site-shell .section-frame { width: calc(100% - 32px); }
+  .experience-milestones { grid-template-columns: 1fr; }
+  .experience-milestone { padding: 0 0 12px 20px; }
+  .experience-milestone:last-child { padding-bottom: 0; }
+  .experience-milestone::before { top: 10px; }
+  .experience-milestone:not(:last-child)::after { top: 19px; bottom: -10px; inset-inline: 4px auto; border-top: 0; border-inline-start: 1px solid var(--line-strong); }
+  .experience-milestone:last-child::after { top: 19px; bottom: 6px; inset-inline: 4px auto; width: 1px; height: auto; background: linear-gradient(to bottom, var(--line-strong), transparent); }
+  .experience-milestone a { grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; }
+  .experience-milestone-icon { grid-column: 1; grid-row: 1 / span 3; }
   .portfolio-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio-background-row { grid-template-columns: 1fr; gap: 2px; }
   .portfolio-footer-main { align-items: start; flex-direction: column; }
