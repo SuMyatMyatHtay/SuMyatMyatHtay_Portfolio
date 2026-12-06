@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fredoka, Inter } from "next/font/google";
 import "./globals.css";
+import "./portfolio.css";
 import { ThemeProvider } from "../components/theme-provider";
 
 const display = Fredoka({ subsets: ["latin"], variable: "--font-display" });

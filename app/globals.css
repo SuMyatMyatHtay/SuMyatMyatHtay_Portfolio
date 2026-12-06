@@ -2,11 +2,35 @@
 
 /* Page content layout. Tree and story modal styles are kept separate below. */
 .home-work-section { padding-bottom: 32px; }
-.work-preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.work-preview { display: flex; flex-direction: column; align-items: flex-start; padding: 30px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
-.work-preview h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; }
-.work-preview > p:not(.eyebrow) { margin: 18px 0 24px; color: var(--muted); font-size: 14px; line-height: 1.8; }
-.work-preview .project-link { margin-top: auto; min-height: 44px; }
+.work-preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.work-preview {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  transition: border-color .2s ease;
+}
+.work-preview:hover, .work-preview:focus-within { border-color: var(--accent); }
+.work-preview-visual {
+  position: relative;
+  width: min(100% - 32px, 320px);
+  aspect-ratio: 16 / 9;
+  min-height: 156px;
+  margin: 16px auto 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.work-preview-visual img { object-fit: cover; object-position: center; }
+.work-preview-visual .work-preview-workflow { object-fit: fill; }
+.work-preview-visual > [aria-hidden="true"] { min-height: 0; }
+.work-preview-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px clamp(18px, 2vw, 26px) 16px; }
+.work-preview-copy .eyebrow { margin: 0; font-size: 10px; letter-spacing: .1em; line-height: 1.45; }
+.work-preview h3 { font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.15; }
+.work-preview-summary { margin: 0 0 6px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.work-preview-copy .project-link { margin-top: auto; min-height: 44px; }
+.work-preview-copy .project-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .experience-group .section-heading h2, .tools-section .section-heading h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.2; }
 .experience-group .experience-list { padding-bottom: 64px; }
 .project-list .case-study { scroll-margin-top: 110px; }
@@ -25,7 +49,6 @@
 }
 @media (max-width: 620px) {
   .work-preview-grid, .tools-grid { grid-template-columns: 1fr; }
-  .work-preview { padding: 24px; }
   .tools-section { padding-bottom: 64px; }
 }
 
@@ -58,15 +81,15 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #fff8fc;
-  --bg-soft: #fff0f8;
+  --bg: #f8efe3;
+  --bg-soft: #f3e5d6;
   --button-start: #ff79ad;
   --button-end: #d95f9d;
-  --surface: rgba(255, 255, 255, 0.78);
-  --surface-solid: #fffafd;
+  --surface: rgba(253, 247, 239, 0.88);
+  --surface-solid: #fdf7ef;
   --surface-2: #ffeaf5;
   --text: #3f2134;
-  --muted: #8f667e;
+  --muted: #79546a;
   --line: rgba(190, 87, 139, 0.16);
   --line-strong: rgba(209, 92, 151, 0.36);
   --accent: #e35a9e;

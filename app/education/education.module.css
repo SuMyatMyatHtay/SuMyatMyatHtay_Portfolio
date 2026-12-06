@@ -1,40 +1,59 @@
-/* Formal education: school headers sit outside the qualification cards. */
-.section { padding-block: 72px 110px; max-width: 1020px; }
-.title { margin-bottom: 38px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 2.65rem); font-weight: 600; letter-spacing: -.035em; }
-.timeline { margin-left: 12px; border-left: 1px solid var(--line); }
-.entry { position: relative; padding: 0 0 38px 32px; }
-.entry:last-child { padding-bottom: 0; }
-.dot { position: absolute; left: -13px; top: 8px; display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg-soft); }
-.dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
-.header { display: flex; align-items: center; gap: 14px; }
-.schoolMark { display: grid; place-items: center; flex: 0 0 60px; height: 60px; overflow: hidden; border-radius: 18px; background: #fff; border: 1px solid #e6e2eb; }
-.schoolLogo { display: block; width: 100%; height: 100%; object-fit: contain; padding: 4px; }
-.header h2 { font-family: var(--font-body), sans-serif; font-size: clamp(1.15rem, 2.6vw, 1.6rem); font-weight: 600; line-height: 1.35; letter-spacing: -.04em; }
-.website { flex: 0 0 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); transition: color .2s, border-color .2s; }
+.section { padding-block: 56px 72px; }
+.title { margin-bottom: 28px; font-size: var(--portfolio-page-title); font-weight: 500; letter-spacing: -.025em; }
+.timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.entry { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.header { display: flex; align-items: center; gap: 12px; }
+.schoolMark { display: grid; place-items: center; flex: 0 0 48px; height: 48px; overflow: hidden; border-radius: 10px; background: #fff; }
+.schoolLogo { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+.header h2 { flex: 1; font-size: 1.25rem; font-weight: 500; line-height: 1.2; }
+.website { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); }
 .website:hover { color: var(--text); border-color: var(--accent); }
-.website:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.meta { margin-top: 5px; color: var(--muted); font-size: 15px; line-height: 1.8; }
-.details { display: flex; gap: 15px; margin-top: 20px; padding: 28px; border: 1px solid var(--line); border-radius: 21px; background: var(--surface); }
-.degreeIcon { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); }
-.detailsCopy { min-width: 0; }
-.details h3 { font-family: var(--font-body), sans-serif; font-size: 18px; font-weight: 600; line-height: 1.5; letter-spacing: -.025em; }
-.specialization { margin-top: 7px; color: var(--muted); font-size: 16px; line-height: 1.65; }
-.details h4 { margin-top: 24px; font-family: var(--font-body), sans-serif; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-.details ul { margin: 14px 0 0; padding-left: 19px; list-style: disc; color: var(--muted); font-size: 15px; line-height: 1.7; }
-.details li + li { margin-top: 9px; }
-@media (max-width: 620px) {
-  .section { padding-block: 48px 72px; }
-  .title { margin-bottom: 28px; }
-  .entry { padding-left: 23px; padding-bottom: 30px; }
-  .header { flex-wrap: wrap; gap: 10px; }
-  .schoolMark { flex-basis: 46px; height: 46px; border-radius: 14px; font-size: 14px; }
-  .header h2 { flex: 1; min-width: 0; }
-  .website { flex-basis: 32px; height: 32px; }
-  .details { gap: 10px; padding: 20px 16px; border-radius: 17px; }
-  .degreeIcon { flex-basis: 28px; height: 28px; }
-  .degreeIcon svg { width: 17px; }
-  .details h3 { font-size: 16px; }
-  .specialization, .details ul { font-size: 14px; }
-  .details h4 { font-size: 11px; letter-spacing: .1em; }
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 15px; color: var(--muted); font-size: .8rem; }
+.details { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--line); }
+.details h3 { font-size: 1.13rem; font-weight: 500; }
+.specialization { margin-top: 6px; color: var(--muted); font-size: .91rem; line-height: 1.6; }
+.details h4 { margin-top: 16px; font-size: 1rem; font-weight: 500; }
+.details ul { margin-top: 6px; padding-left: 17px; list-style: disc; color: var(--muted); font-size: .88rem; line-height: 1.7; }
+.details li + li { margin-top: 4px; }
+.awards, .certificates { padding-block: 30px 64px; border-top: 1px solid var(--line); }
+.awards h2, .certificates h2 { margin-bottom: 20px; font-size: var(--portfolio-section-title); font-weight: 500; }
+.awardGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.awardCard { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 14px; padding: 18px; border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: 12px; background: var(--surface); }
+.awardIcon { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--accent); background: var(--surface-2); }
+.awardCopy { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; height: 100%; }
+.awardPlacement { padding: 3px 8px; border-radius: 6px; background: var(--chip); color: var(--text); font-size: .74rem; font-weight: 650; }
+.awardCopy h3 { font-size: var(--portfolio-card-title); line-height: 1.25; font-weight: 500; }
+.awardDescription { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.awardCopy .hackathonLink { margin-top: auto; padding-top: 3px; }
+.certificateGroup + .certificateGroup { margin-top: 24px; }
+.certificateGroup h3 { margin-bottom: 12px; font-size: var(--portfolio-card-title); font-weight: 500; }
+.certificateList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.certificate { display: flex; align-items: center; gap: 14px; min-height: 102px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.certificate h4 { font-size: 1.05rem; font-weight: 500; line-height: 1.25; }
+.certificate p { margin-top: 4px; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.certificateImage { display: block; flex: 0 0 min(28%, 104px); height: 74px; padding: 4px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); cursor: zoom-in; }
+.certificateImage img { width: 100%; height: 100%; object-fit: contain; }
+.certificateImage:hover { border-color: var(--accent); }
+.certificateDialog { position: fixed; inset: 0; margin: auto; width: min(760px, calc(100% - 28px)); height: min(640px, calc(100dvh - 28px)); max-width: none; max-height: none; overflow: hidden; padding: 0; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface-solid, var(--bg-soft)); color: var(--text); box-shadow: var(--shadow); }
+.certificateDialog::backdrop { background: rgb(20 11 25 / .68); }
+.certificateDialogPanel { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; height: 100%; padding: clamp(10px, 3vw, 18px); }
+.certificateDialogHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.certificates .certificateDialogHeader h2 { margin: 0; font-size: clamp(1rem, 3vw, 1.35rem); line-height: 1.25; }
+.certificateDialogHeader h2 span { color: var(--muted); }
+.certificateDialogHeader button { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface-2); cursor: pointer; }
+.certificateDialogHeader button:hover { border-color: var(--accent); }
+.certificateDialogImage { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2, var(--bg)); }
+.certificateDialogImage img { object-fit: contain; }
+.hackathonLink { display: inline-flex; align-items: center; gap: 5px; font-size: .82rem; font-weight: 650; }
+.hackathonLink svg { flex-shrink: 0; color: var(--accent); }
+.hackathonLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hackathonToggle { display: flex; align-items: center; gap: 8px; margin: 20px auto 0; padding: 9px 15px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface-2); color: var(--text); font-size: .85rem; font-weight: 650; cursor: pointer; }
+.hackathonToggle:hover { border-color: var(--accent); }
+@media (max-width: 920px) {
+  .awardGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
+@media (max-width: 700px) {
+  .section { padding-block: 36px 52px; }
+  .timeline, .awardGrid, .certificateList { grid-template-columns: 1fr; }
+  .entry { padding: 17px; }
+}

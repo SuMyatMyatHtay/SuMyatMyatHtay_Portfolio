@@ -1,36 +1,38 @@
-import { BriefcaseBusiness } from "lucide-react";
-import PageShell from "../../components/page-shell";
-import PageIntro from "../../components/page-intro";
-import AnimatedSection from "../../components/animated-section";
+﻿import PageShell from "../../components/page-shell";
 import { experiences } from "../../data/portfolio";
 
 export const metadata = { title: "Experience" };
 
 export default function ExperiencePage() {
-  const groups = [
-    { title: "Professional experience", items: experiences.filter((item) => item.organisation === "Octopus8") },
-    { title: "Campus roles", items: experiences.filter((item) => item.organisation !== "Octopus8") },
-  ];
+  const groups = ["Professional experience", "Research", "Campus roles"];
+
   return (
     <PageShell>
-      <PageIntro index="03" eyebrow="Experience" title="Where I contribute." body="My responsibilities across industry work, university operations and student leadership." />
+      <header className="section-frame page-intro experience-intro">
+        <h1 className="page-title">Experience</h1>
+        <p className="page-lede">My work in software development, AI research, and student leadership.</p>
+      </header>
       {groups.map((group) => (
-      <AnimatedSection className="section-frame experience-group" key={group.title}>
-        <div className="section-heading"><h2>{group.title}</h2></div>
-        <div className="experience-list">
-          {group.items.map((item, index) => (
-            <article className="experience-card" key={`${item.organisation}-${item.role}`}>
-              <div className="experience-index">0{index + 1}</div>
-              <div className="experience-icon"><BriefcaseBusiness size={21} /></div>
-              <div className="experience-main">
-                <div className="experience-topline"><span>{item.period}</span><span>{item.location}</span></div>
-                <h3>{item.role}</h3><h4>{item.organisation}</h4>
-                <ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-              </div>
-            </article>
-          ))}
-        </div>
-      </AnimatedSection>
+        <section className="section-frame experience-group" key={group}>
+          <div className="section-heading"><h2>{group}</h2></div>
+          <div className="experience-list">
+            {experiences.filter((item) => item.group === group).map((item) => (
+              <article className="experience-card" key={`${item.organisation}-${item.role}`}>
+                <div className="experience-main">
+                  {(item.period || item.location) && (
+                    <div className="experience-topline">
+                      {item.period && <span>{item.period}</span>}
+                      {item.location && <span>{item.location}</span>}
+                    </div>
+                  )}
+                  <h3>{item.role}</h3>
+                  <h4>{item.organisation}</h4>
+                  <ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       ))}
     </PageShell>
   );

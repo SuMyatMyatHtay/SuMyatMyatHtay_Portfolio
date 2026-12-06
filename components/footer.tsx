@@ -1,39 +1,24 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+﻿import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
-import { socials } from "../data/portfolio";
+import { navItems, socials } from "../data/portfolio";
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="section-frame footer-grid">
-        <div>
-          <p className="eyebrow">Let&apos;s build something memorable</p>
-          <h2 className="footer-title">Have an idea, opportunity, or collaboration in mind?</h2>
-          <a className="primary-button mt-6 inline-flex" href={`mailto:${socials[0].value}`}>
-            <Mail size={17} /> Say hello
-          </a>
-        </div>
-        <div className="footer-links">
+    <footer className="portfolio-footer">
+      <div className="section-frame">
+        <div className="portfolio-footer-main">
           <div>
-            <p className="footer-label">Explore</p>
-            <a href="/#my-story">My Story</a>
-            <Link href="/education">Education</Link>
-            <Link href="/experience">Experience</Link>
-            <Link href="/projects">Projects</Link>
+            <h2>Say hello</h2>
+            <p>Have a question about my work or an idea for a project?</p>
+            <a className="portfolio-link" href={socials[0].href}><Mail size={16} /> {socials[0].value}</a>
           </div>
-          <div>
-            <p className="footer-label">Connect</p>
-            {socials.map((social) => (
-              <a key={social.label} href={social.href} target={social.label === "LinkedIn" ? "_blank" : undefined} rel="noreferrer">
-                {social.label} <ArrowUpRight size={13} />
-              </a>
-            ))}
-          </div>
+          <nav aria-label="Footer navigation">
+            {navItems.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+            <Link href="/#my-story">About me</Link>
+            <a href={socials[1].href}>LinkedIn <ArrowUpRight size={14} /></a>
+          </nav>
         </div>
-      </div>
-      <div className="section-frame footer-bottom">
-        <span>© 2026 Su Myat Myat Htay</span>
-        <span>Designed for both soft pink dreams & neon nights ✦</span>
+        <p className="portfolio-footer-credit">© 2026 Su Myat Myat Htay</p>
       </div>
     </footer>
   );
